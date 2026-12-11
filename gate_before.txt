@@ -1,0 +1,34 @@
+образ:       localhost:5005/docker02/app:0.0.1
+digest:      docker02/app@sha256:319856d4fd3640fa961c6965ed67bacb22eb84ff04fd1acbe9db4a3f278944be
+Dockerfile:  source/app/Dockerfile.insecure
+
+== подпись
+   публичный ключ /home/melnikov/appsec-lab12/docker02/cosign.pub не найден
+
+== базовый образ
+   python:slim не закреплён
+
+== пользователь
+   USER: не задан
+
+== история слоёв
+   похоже на секрет: API_TOKEN 
+
+== файлы в образе
+   найдено: /app/.env /app/.env.example /usr/local/lib/python3.15/site-packages/pip/_vendor/certifi/cacert.pem 
+
+== уязвимости
+   просканировано целей: 2
+   CRITICAL: 0
+
+== находки
+   [открыта]   signature       no-key                                     нет публичного ключа: подпись проверить нечем
+   [открыта]   base-unpinned   python:slim                                тег можно перезаписать: базовый образ не закреплён по digest
+   [открыта]   user-root       empty                                      процесс в контейнере стартует от root
+   [открыта]   history-secret  API_TOKEN                                  в истории слоёв есть слово, похожее на секрет
+   [открыта]   leak-file       /app/.env                                  файл такого вида часто содержит секреты
+   [открыта]   leak-file       /app/.env.example                          файл такого вида часто содержит секреты
+   [открыта]   leak-file       /usr/local/lib/python3.15/site-packages/pip/_vendor/certifi/cacert.pem файл такого вида часто содержит секреты
+
+итог: открыто 7, исключено 0, лишних исключений 0, пропущено проверок 0
+решение: образ НЕ допущен

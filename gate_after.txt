@@ -1,0 +1,30 @@
+образ:       localhost:5005/docker02/app:1.0.0
+digest:      docker02/app@sha256:e203258feb7fc845526777f15be650d7355859a8b2eda9a5177c70535d33aed5
+Dockerfile:  /home/melnikov/appsec-lab12/docker02/source/app/Dockerfile
+
+== подпись
+   подпись верна для ключа cosign.pub
+
+== базовый образ
+   python:3.13-alpine закреплён по digest
+
+== пользователь
+   USER: 10001:10001
+
+== история слоёв
+   похоже на секрет: GPG_KEY /run/secrets/api_token 
+
+== файлы в образе
+   найдено: /usr/local/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem 
+
+== уязвимости
+   просканировано целей: 2
+   CRITICAL: 0
+
+== находки
+   [исключена] history-secret  GPG_KEY                                    причина: Значение совпадает с публичным отпечатком ключа подписи Python 3.13, закрытого ключа здесь нет
+   [исключена] history-secret  /run/secrets/api_token                     причина: В истории виден только путь временного монтирования BuildKit, значение токена отсутствует
+   [исключена] leak-file       /usr/local/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem причина: Файл содержит публичные корневые сертификаты для проверки HTTPS, блоков закрытых ключей нет
+
+итог: открыто 0, исключено 3, лишних исключений 0, пропущено проверок 0
+решение: образ допущен
