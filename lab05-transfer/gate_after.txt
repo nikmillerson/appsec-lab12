@@ -1,0 +1,30 @@
+образ:       localhost:5005/lab05/app:1.0.0
+digest:      lab05/server@sha256:837d4c1ae93ffafa72dc235a8821cfb98488f43c517b7589ca12a0e97c70b26b
+Dockerfile:  lab05-transfer/server/Dockerfile
+
+== подпись
+   подпись верна для ключа cosign.pub
+
+== базовый образ
+   python:3.11-slim закреплён по digest
+   python:3.11-slim закреплён по digest
+
+== пользователь
+   USER: 10001:10001
+
+== история слоёв
+   похоже на секрет: GPG_KEY 
+
+== файлы в образе
+   найдено: /usr/local/lib/python3.11/site-packages/pip/_vendor/certifi/cacert.pem 
+
+== уязвимости
+   просканировано целей: 2
+   CRITICAL: 0
+
+== находки
+   [исключена] history-secret  GPG_KEY                                    причина: Значение совпадает с публичным отпечатком ключа подписи Python 3.11, это не закрытый ключ.
+   [исключена] leak-file       /usr/local/lib/python3.11/site-packages/pip/_vendor/certifi/cacert.pem причина: В файле находятся публичные корневые сертификаты для проверки HTTPS, блоков закрытого ключа нет.
+
+итог: открыто 0, исключено 2, лишних исключений 0, пропущено проверок 0
+решение: образ допущен

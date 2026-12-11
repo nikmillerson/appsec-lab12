@@ -1,0 +1,2 @@
+history-secret | GPG_KEY | Значение совпадает с публичным отпечатком ключа подписи Python 3.11, это не закрытый ключ.
+leak-file | /usr/local/lib/python3.11/site-packages/pip/_vendor/certifi/cacert.pem | В файле находятся публичные корневые сертификаты для проверки HTTPS, блоков закрытого ключа нет.
